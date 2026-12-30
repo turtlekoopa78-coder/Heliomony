@@ -2,3 +2,4 @@
 /system/etc/init/tlogcat.cfg
 /system/etc/init/watchdog.cfg
 /system/lib64/multimodalinput/autorun/libpointer_predict_insertion.z.so
+/system/etc/init/nearlink_service.cfg
