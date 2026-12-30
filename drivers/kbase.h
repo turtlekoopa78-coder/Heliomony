@@ -11,7 +11,7 @@
 #include <sys/ioctl.h>
 #include <sys/mman.h>
 enum { KJ_SLOTS=127 }; struct KjSlot { uint64_t seq=0; int fd=-1; uint8_t live=0; };
-struct Kbase { bool jm=false; uint8_t layout=0; int stream=-1; uint64_t done=0; KjSlot slot[KJ_SLOTS]; int fd=-1; volatile uint64_t*at=nullptr; uint8_t queue=0; int step=0; };                // step: how far the start came, for the log
+struct Kbase { bool jm=false,wide=false,mtk=false; int stream=-1; uint64_t done=0; KjSlot slot[KJ_SLOTS]; int fd=-1; volatile uint64_t*at=nullptr; uint8_t queue=0; int step=0; };                // step: how far the start came, for the log
 struct KbVersion { uint16_t major,minor; }; struct KbFlags { uint32_t flags; }; union KbAlloc { struct { uint64_t pages,commit,extension,flags; } in; struct { uint64_t flags,va; } out; }; struct KbQueue { uint8_t id,pad[7]; };
 struct KbCommand { uint8_t type,pad[7]; uint64_t arg; uint32_t n,flags; }; struct KbEnqueue { uint64_t at; uint32_t n; uint8_t id,pad[3]; }; struct KbWait { uint64_t at,value; uint8_t op,type,pad[6]; }; struct KbFence { int fd,stream; };
 #include "kbase_jm.h"
